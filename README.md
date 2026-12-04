@@ -81,7 +81,7 @@ Tudnivalók:
 Python 3.11 vagy újabb kell hozzá. A csomag még nincs a PyPI-n, a GitHubról telepíthető:
 
 ```bash
-pip install "git+https://github.com/broist/UserTrail.git@v0.1.1"
+pip install "git+https://github.com/broist/UserTrail.git@v0.2.0"
 usertrail --version
 ```
 

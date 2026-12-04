@@ -348,7 +348,7 @@ Mindegyik végén legyenek zöld tesztek, és a funkció legyen kipróbálható 
 
 ## 21. Megvalósítási jegyzetek (fejlesztés közben frissítendő)
 
-- **Állapot:** mind a 10 mérföldkő kész, v0.1.0 kiadva (2026-11-25), v0.1.1: önálló futtatható fájlok (váz, CI, EVTX-olvasó, Security hitelesítési, fiókkezelési, jelszó-, zárolási és csoporttagsági események, SID-térkép átnevezéssel, konzolos kimenet).
+- **Állapot:** mind a 10 mérföldkő kész, v0.1.0 kiadva (2026-11-25), v0.1.1: önálló futtatható fájlok, v0.2.0: élő gyűjtés (váz, CI, EVTX-olvasó, Security hitelesítési, fiókkezelési, jelszó-, zárolási és csoporttagsági események, SID-térkép átnevezéssel, konzolos kimenet).
 - **4740 buktató:** a `TargetDomainName` mező itt a hívó gép neve (Caller Computer Name), nem tartomány; a parser `CallerComputerName` néven teszi a details-be, a célfiók tartománya üres marad.
 - **Csoportesemények:** a tag identitása csak a `MemberSid` (a DN-ből kinyert CN megjelenítendő név, nem sAMAccountName, ezért nem kerül a SID-térképbe). A leírásban a tag neve a DN CN-je; ha nincs DN, a SID-térképből feloldott név (`resolve_sid_only_names`), amely csak a megjelenítést módosítja, a tárolt identitást nem.
 - **Átnevezés (4781):** a régi név a `TimelineEvent.aliases` mezőbe kerül ugyanazzal a SID-del; a `SidMap.learn_event` ezt is megtanulja, az `IdentityQuery.build` pedig fixpontig bővít, így a régi és az új névvel is a teljes előzmény megtalálható.
