@@ -3,7 +3,7 @@
 A formátum a [Keep a Changelog](https://keepachangelog.com/hu/1.1.0/) ajánlását követi, a
 verziószámozás pedig a [Semantic Versioning](https://semver.org/lang/hu/) szabályait.
 
-## [Kiadatlan]
+## [0.2.0] – 2026-12-04
 
 ### Új
 
@@ -59,5 +59,6 @@ Az első nyilvános kiadás.
 - **Demo:** szintetikus demo-vizsgálat és mintariport az `examples/demo` mappában.
 - Magyar nyelvű CLI (a typer beépített feliratai is), dokumentáció és kód-kommentek.
 
+[0.2.0]: https://github.com/broist/UserTrail/releases/tag/v0.2.0
 [0.1.1]: https://github.com/broist/UserTrail/releases/tag/v0.1.1
 [0.1.0]: https://github.com/broist/UserTrail/releases/tag/v0.1.0
