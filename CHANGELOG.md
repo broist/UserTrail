@@ -3,6 +3,14 @@
 A formátum a [Keep a Changelog](https://keepachangelog.com/hu/1.1.0/) ajánlását követi, a
 verziószámozás pedig a [Semantic Versioning](https://semver.org/lang/hu/) szabályait.
 
+## [Kiadatlan]
+
+### Javítva
+
+- A demo-adatbázis és a mintariport rekordhivatkozásaiba a fejlesztői gép helyi elérési útja
+  került; mostantól relatív útvonalak szerepelnek. A README kiegészült az élő gyűjtéssel
+  (jellemzők, kapcsolók, korlátok).
+
 ## [0.2.0] – 2026-12-04
 
 ### Új

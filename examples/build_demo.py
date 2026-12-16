@@ -17,8 +17,11 @@ Futtatás a projekt gyökeréből::
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
+import shutil
+import tempfile
 from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -149,15 +152,21 @@ def build() -> Path:
         )
 
         iis = FIXTURES / "iis" / "W3SVC1" / "u_ex261120.log"
+        iis_name = Path("WEB01/W3SVC1/u_ex261120.log")
         stats = ReadStats()
         source_id = store.add_source(
-            Path("WEB01/W3SVC1/u_ex261120.log"),
+            iis_name,
             iis.stat().st_size,
             hashlib.sha256(iis.read_bytes()).hexdigest(),
             "iis",
             {"synthetic": True, "iis_tz": "UTC"},
         )
-        inserted = store.insert_events(source_id, read_iis(iis, stats))
+        # A naplót relatív úton olvassuk be, hogy a rekordhivatkozásokba (raw_ref) és a
+        # hibamintákba ne kerüljön a fejlesztő gépének helyi elérési útja.
+        with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
+            iis_name.parent.mkdir(parents=True)
+            shutil.copyfile(iis, iis_name)
+            inserted = store.insert_events(source_id, read_iis(iis_name, stats))
         store.finish_source(
             source_id,
             stats.records,

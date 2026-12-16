@@ -6,8 +6,9 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Licenc: MIT](https://img.shields.io/badge/licenc-MIT-green)
 
-Adj meg a UserTrailnek egy Active Directory fióknevet és a begyűjtött Windows-eseménynaplókat
-(EVTX) és IIS-naplókat: egyetlen, időrendi idővonalat kapsz arról, **mi történt a fiókkal, és mit
+Adj meg a UserTrailnek egy Active Directory fióknevet: a futtató gép aktuális
+Windows-eseménynaplóiból (EVTX) és IIS-naplóiból, vagy egy másik gépről begyűjtött naplókból
+egyetlen, időrendi idővonalat kapsz arról, **mi történt a fiókkal, és mit
 csinált a fiók**. Benne vannak a bejelentkezések, a sikertelen próbálkozások, a jelszócserék, a
 zárolások, a csoporttagság-változások, az RDP-munkamenetek, a PowerShell-futtatások és az
 ugyanarról az IP-ről érkező webes kérések.
@@ -25,6 +26,9 @@ forrásból, és minden eseménynél jelzi, hogy a fiók **szereplő** volt (ő 
 
 ## Főbb jellemzők
 
+- **Élő gyűjtés egy paranccsal:** külön kapcsoló nélkül a gép mindenkori legfrissebb naplóiból
+  dolgozik (`wevtutil`-pillanatkép, az IIS-naplók helye a webszerver beállításaiból), de
+  kimásolt naplókból és vizsgálati adatbázisból is.
 - **Egy fiók, több forrás:** Security, System, RDP (TerminalServices), PowerShell/Operational
   EVTX és IIS W3C-naplók egyetlen idővonalon.
 - **Identitás-normalizálás:** `DOMAIN\felhasználó`, UPN, puszta név, SID és DN egyaránt;
@@ -192,6 +196,8 @@ alakot, a `--sid` SID-et vár, az `--ip` forrás-IP-re szűr (a `--user`-rel egy
 | `--work-hours` | Munkaidő, pl. `07:00-19:00` (hétköznap, a `--tz` szerint) |
 | `--no-alerts` | Figyelmeztetések kikapcsolása |
 | `--lang` | A leírások nyelve: `hu` (alapértelmezés) vagy `en` |
+| `--save-logs` | Élő gyűjtésnél a gépről mentett naplók megőrzése ebben a mappában |
+| `--no-iis` | Élő gyűjtésnél az IIS-naplók kihagyása |
 
 ### Figyelmeztetések
 
@@ -242,7 +248,9 @@ hivatkozik.
 
 ## Naplók összegyűjtése egy Windows-szerverről
 
-A futó rendszeren a naplófájlok zárolva vannak, ezért exportálni kell őket. Rendszergazdai
+Ha a vizsgálat ugyanazon a gépen fut, erre nincs szükség: az élő gyűjtés (lásd a
+[Gyors kezdés](#gyors-kezdés) részt) ugyanezt automatikusan elvégzi. Másik gépről, későbbi
+elemzésre a naplókat exportálni kell, mert a futó rendszeren zárolva vannak. Rendszergazdai
 PowerShellben:
 
 ```powershell
@@ -370,8 +378,11 @@ egy PowerShell-szkriptet, majd gyűjtsd be a naplókat.
 - **Időzónák:** a tárolás UTC-ben történik; az IIS-naplók helyes értelmezéséhez tudni kell, hogy
   a szerver UTC-ben vagy helyi időben naplózott (`--iis-tz`). A munkaidő-szabály a `--tz`
   időzónájában értendő.
-- **Érettség:** a v0.1.0 az első kiadás. A tesztek szintetikus adatokon futnak; éles vizsgálat
-  előtt érdemes a saját környezetben, ismert eseményekkel ellenőrizni az eredményt.
+- **Élő gyűjtés:** csak Windowson működik, a Security naplóhoz rendszergazdai jog kell. Az
+  IIS-naplókat a helyükön olvassa, ezért az éppen írt naplófájl hash-e a futás után még
+  változhat; a `--save-logs` az eseménynaplók pillanatképét őrzi meg.
+- **Érettség:** korai (alfa) állapotú projekt. A tesztek szintetikus adatokon futnak; éles
+  vizsgálat előtt érdemes a saját környezetben, ismert eseményekkel ellenőrizni az eredményt.
 
 ## Hozzájárulás
 
