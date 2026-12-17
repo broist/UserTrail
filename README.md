@@ -390,6 +390,13 @@ Hibajelentést és pull requestet szívesen fogadunk. A fejlesztői környezet, 
 (`ruff`, `mypy --strict`, `pytest`) és az új eseménytípusok hozzáadásának módja a
 [CONTRIBUTING.md](CONTRIBUTING.md)-ben van. A változások listája: [CHANGELOG.md](CHANGELOG.md).
 
+## Hogyan készült
+
+A projekt célját, hatókörét, a feldolgozott eseményeket és azok forensic értelmezését, a
+figyelmeztetési szabályokat és a mérföldköveket a szerző határozta meg (a specifikáció a
+[CLAUDE.md](CLAUDE.md)-ben olvasható). A megvalósításban AI-kódolóasszisztens (Claude Code)
+segített; a kódot, a teszteket és a kiadásokat a szerző irányította, ellenőrizte és próbálta ki.
+
 ## Licenc
 
 MIT, lásd: [LICENSE](LICENSE).
